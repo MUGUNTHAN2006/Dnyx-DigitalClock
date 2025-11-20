@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Clock</title>
+  <style>
+    body { margin:0; height:100vh; display:flex; justify-content:center; align-items:center; background:#0f172a; font-family: Arial; color:white; }
+    .clock { background:#1e293b; padding:40px; border-radius:20px; text-align:center; box-shadow:0 0 20px rgba(0,0,0,0.4); }
+    .time { font-size:70px; font-weight:bold; }
+    .sec { font-size:28px; opacity:.8; margin-left:10px; }
+  </style>
+</head>
+<body>
+
+  <div class="clock">
+    <h1 style="margin:0 0 20px 0; font-size:32px; letter-spacing:2px;">DIGITAL CLOCK</h1>
+    <div class="time" id="time">--:--</div>
+    <span class="sec" id="sec">--</span>
+  </div>
+
+<script>
+  function pad(n){ return n<10 ? '0'+n : n; }
+
+  function updateClock(){
+    const now = new Date();
+    const h = pad(now.getHours());
+    const m = pad(now.getMinutes());
+    const s = pad(now.getSeconds());
+
+    document.getElementById("time").textContent = `${h}:${m}`;
+    document.getElementById("sec").textContent = s;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
